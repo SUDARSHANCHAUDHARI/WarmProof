@@ -381,7 +381,7 @@ MIT, © 2026 Sudarshan. See `LICENSE`.
 
 ## About
 
-I'm Sudarshan Chaudhari, a Senior Quality Engineer, Test Automation specialist, and AI systems builder based in Bangkok, Thailand.
+I'm Sudarshan Kishor Chaudhari, a Senior Quality Engineer, Test Automation specialist, and AI systems builder based in Bangkok, Thailand.
 
 I have 13+ years of experience in software quality engineering, working across SaaS, fintech, gaming, web, mobile, cloud, and digital signage platforms. My background combines hands-on test automation with QA leadership, test strategy, CI/CD, release quality, production investigation, and cross-platform validation.
 
@@ -402,9 +402,3 @@ My work sits at the intersection of quality engineering, automation, AI, and sof
 Through SudarshanTechLabs, I also build products and tools from idea to production, covering architecture, development, testing, CI/CD, release automation, monitoring, and ongoing maintenance.
 
 🌐 [sudarshantechlabs.com](https://sudarshantechlabs.com/) · 💼 [LinkedIn](https://linkedin.com/in/sudarshan-chaudhari) · 🐙 [GitHub](https://github.com/SUDARSHANCHAUDHARI) · ✉️ [sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
-
----
-
-Issues and findings welcome. If a ping misses on your setup, the useful things to attach are
-`/warmproof report` and the `break-check` rows from your evidence log — a failure with evidence is
-worth more to this project than a passing run.
