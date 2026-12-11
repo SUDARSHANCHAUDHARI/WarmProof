@@ -1481,7 +1481,7 @@ export const register: Register = (on, options) => {
     if (e.transcript_path && now - s.ttlCheckedAt >= TTL_RECHECK_MS) {
       s.ttlCheckedAt = now
       try {
-        const tail = await askHost($, s, ['tail', '-c', '262144', e.transcript_path], 'read cache ttl')
+        const tail = await askHost($, s, ['tail', '-c', '262144', '--', e.transcript_path], 'read cache ttl')
         const seen = tail.exitCode === 0 ? ttlFromTail(tail.stdout) : null
         if (seen) {
           s.shortTtl = seen === '5m'

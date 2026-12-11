@@ -971,7 +971,7 @@ describe('the evidence', () => {
     const w = world(on, { tail: `${written}\n` })
     await $.session.start(session)
     await $.classic.Stop({ stop_hook_active: false, transcript_path: '/t/S1.jsonl', background_tasks: [] })
-    expect(w.commands[0]).toEqual(['tail', '-c', '262144', '/t/S1.jsonl'])
+    expect(w.commands[0]).toEqual(['tail', '-c', '262144', '--', '/t/S1.jsonl'])
     await clock.advance(5 * MINUTE)
     await $.classic.Stop({ stop_hook_active: false, transcript_path: '/t/S1.jsonl', background_tasks: [] })
     expect(w.commands).toHaveLength(1)

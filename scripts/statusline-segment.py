@@ -18,6 +18,7 @@ shell, which is the failure mode of doing this with `jq` and shell arithmetic.
 from __future__ import annotations
 
 import json
+import math
 import sys
 import time
 
@@ -45,8 +46,11 @@ def whole_number(value: object) -> int | None:
     """An integer from a JSON value, or None. Booleans and junk are not numbers here."""
     if isinstance(value, bool):
         return None
-    if isinstance(value, (int, float)):
-        return int(value)
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        # json.loads accepts Infinity and NaN, which int() cannot convert.
+        return int(value) if math.isfinite(value) else None
     if isinstance(value, str) and value.strip().isdigit():
         return int(value.strip())
     return None
@@ -93,6 +97,9 @@ def self_test() -> int:
         ({"prompt_cache": {"warm": False, "expires_at": now - 10}}, "cache cold"),
         # A payload that tries to smuggle a command through a numeric field is simply not a number.
         ({"prompt_cache": {"warm": True, "expires_at": "$(touch /tmp/pwned)"}}, ""),
+        # Infinity and NaN parse as JSON floats but are not times; they must not crash the line.
+        ({"prompt_cache": {"warm": True, "expires_at": float("inf")}}, ""),
+        ({"prompt_cache": {"warm": True, "expires_at": float("nan")}}, ""),
         # An unknown lifetime is dropped rather than printed back.
         ({"prompt_cache": {"warm": True, "ttl": "evil", "expires_at": str(now + 300)}}, "cache 5m left"),
     ]
