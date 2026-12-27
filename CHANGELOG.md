@@ -1,7 +1,14 @@
 # Changelog
 
-Notable changes to WarmProof. Versions follow [semantic versioning](https://semver.org/), and the
-version in `.claude-plugin/plugin.json` is the one a release is tagged with.
+Notable changes to WarmProof. Versions follow [semantic versioning](https://semver.org/) and are
+the GitHub release tags. `plugin.json` has no version, so installed copies follow `main`.
+
+## [Unreleased]
+
+### Fixed
+- Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
+  treats every commit on `main` as a new version (#21)
+- `claude plugin validate` reports no type errors on Claude Code 2.1.358
 
 ## [0.8.1] — 2026-10-17
 
