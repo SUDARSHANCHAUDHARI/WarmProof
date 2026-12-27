@@ -928,10 +928,10 @@ export const register: Register = (on, options) => {
     const mark = markFor(s, now)
     const drawable: CacheMark = mark === 'stopped' ? 'unknown' : mark
     const ink = plain ? undefined : markInk[theme][drawable]
-    const { Box, Text, Svg } = $.ui.resolve(e)
+    const { Box, Text } = $.ui.resolve(e)
     const badge = plain || e.surface === 'terminal'
       ? Text({ color: ink, bold: true, children: [markGlyph[drawable]] })
-      : Svg({ source: markSvg(drawable, theme), width: 18, height: 18, alt: `cache ${drawable}` })
+      : $.ui.resolve(e).Svg({ source: markSvg(drawable, theme), width: 18, height: 18, alt: `cache ${drawable}` })
     return Box({
       flexDirection: 'column',
       children: [

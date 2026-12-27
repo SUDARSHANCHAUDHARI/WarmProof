@@ -99,7 +99,7 @@ type Fixture = {
  * answers either a ping or a handoff. Everything the mod did is recorded for the assertions.
  */
 function world(on: On, fixture: Fixture = {}) {
-  const env = fixture.env ?? DEFAULT_ENV
+  const env: Record<string, string> = fixture.env ?? DEFAULT_ENV
   const files: FakeFiles = fixture.files ?? new Map()
   const posts: Array<{ url: string; body: { topic?: string; message?: string; actions?: Array<{ label: string; url: string; body: string }> } }> = []
   const polls: string[] = []
@@ -124,7 +124,7 @@ function world(on: On, fixture: Fixture = {}) {
     envWrites.push([e.name, e.value])
     if (e.value === undefined) delete env[e.name]
     else env[e.name] = e.value
-    return { value: undefined }
+    return { value: {} }
   })
 
   on('process.run', ($, e) => {
@@ -172,7 +172,7 @@ function world(on: On, fixture: Fixture = {}) {
 
   on('http.fetch', ($, e) => {
     const isPost = e.init?.method === 'POST'
-    if (isPost) posts.push({ url: e.url, body: JSON.parse(e.init?.body ?? '{}') })
+    if (isPost) posts.push({ url: e.url, body: JSON.parse(String(e.init?.body ?? '{}')) })
     else polls.push(e.url)
     if (!isPost && fixture.failPolls && fixture.failPolls.n > 0) {
       fixture.failPolls.n--
@@ -1457,7 +1457,7 @@ describe('the review findings stay fixed', () => {
     ])
     const w = world(on, { files })
     await $.session.start(session)
-    const text = (await $.command.run(run('warmproof', 'sessions'))).text
+    const text = (await $.command.run(run('warmproof', 'sessions'))).text ?? ''
     expect(text).not.toMatch(/S1\.1/)
     expect(text.trim().split('\n')).toHaveLength(2)
     expect(w.forks).toHaveLength(0)
